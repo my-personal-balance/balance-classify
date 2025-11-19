@@ -9,6 +9,7 @@ df = pd.read_pickle("transactions.pkl")
 index = faiss.read_index("transactions.index")
 model = SentenceTransformer("embedding_model")
 
+
 def classify(text, k=5):
     # Encode the input text
     query_embedding = model.encode([text]).astype("float32")
@@ -28,10 +29,7 @@ def classify(text, k=5):
     confidence = max(0.0, 1 - avg_distance)  # normalize rough value
     confidence_level = round(confidence * 10, 1)
 
-    return {
-        "category": predicted_category,
-        "confidence_level": confidence_level
-    }
+    return {"category": predicted_category, "confidence_level": confidence_level}
 
 
 def test_classify():

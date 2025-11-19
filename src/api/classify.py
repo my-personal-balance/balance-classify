@@ -5,8 +5,10 @@ from fastapi import APIRouter, Query
 
 router = APIRouter()
 
+
 class ClassifyRequest(BaseModel):
     text: str
+
 
 class ClassifyResponse(BaseModel):
     category: str

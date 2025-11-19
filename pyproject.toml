@@ -12,3 +12,12 @@ dependencies = [
     "sentence-transformers>=5.1.2",
     "uvicorn>=0.38.0",
 ]
+
+[dependency-groups]
+dev = [
+    "black>=25.11.0",
+    "pytest>=9.0.1",
+]
+release = [
+    "python-semantic-release>=10.5.2",
+]
