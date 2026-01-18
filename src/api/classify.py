@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from src.predict import classify
+from src.trainning.predict import classify, pre_load
 
 from fastapi import APIRouter, Query
 
@@ -15,15 +15,15 @@ class ClassifyResponse(BaseModel):
     confidence_level: float
 
 
-@router.get("/classify")
-def classify_text_get(request: ClassifyRequest = Query(...)):
-    """Classifies a transaction description and returns its predicted category and confidence level."""
-    result = classify(request.text)
-    return result
+@router.post("/{user_id}/classify/pre-load")
+def post_pre_load(user_id: str):
+    """Pre-loads the model for a specific user."""
+    pre_load(int(user_id))
+    return {"message": "Model pre-loaded successfully."}
 
 
-@router.post("/classify", response_model=ClassifyResponse)
-def classify_text(request: ClassifyRequest):
+@router.post("/{user_id}/classify")
+def classify_text(user_id: str, request: ClassifyRequest):
     """Classifies a transaction description and returns its predicted category and confidence level."""
-    result = classify(request.text)
+    result = classify(int(user_id), request.text)
     return result

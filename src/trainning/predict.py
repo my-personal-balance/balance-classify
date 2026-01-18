@@ -4,13 +4,24 @@ import faiss
 from sentence_transformers import SentenceTransformer
 from collections import Counter
 
-# Load data
-df = pd.read_pickle("transactions.pkl")
-index = faiss.read_index("transactions.index")
-model = SentenceTransformer("embedding_model")
+
+cached_data = {}
 
 
-def classify(text, k=5):
+def pre_load(user_id: int):
+    if user_id not in cached_data:
+        df: pd.DataFrame = pd.read_pickle(f"transactions_{user_id}.pkl")
+        index = faiss.read_index(f"transactions_{user_id}.index")
+        model = SentenceTransformer(f"embedding_model/{user_id}")
+        cached_data[user_id] = (df, index, model)
+
+
+def classify(user_id: int, text: str, k: int = 5):
+    # Load data
+    df: pd.DataFrame = cached_data[user_id][0]
+    index = cached_data[user_id][1]
+    model = cached_data[user_id][2]
+
     # Encode the input text
     query_embedding = model.encode([text]).astype("float32")
 
